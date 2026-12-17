@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset=utf8>
+  <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <title>Malay Grid converter</title>
+  <meta name="claude:search"
+    content="Coordinate converter from the historic Malay Grid (Cassini-Soldner, Indian yards) to WGS84 latitude and longitude, EPSG:4326. Paste one or many easting and northing pairs and copy the results as CSV.">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <link rel="stylesheet" href="style.css">
+  <main>
+    <header>
+      <h1>Malay Grid converter</h1>
+      <p>Cassini-Soldner (Indian yards) to WGS84, EPSG:4326</p>
+    </header>
+    <label for="in">Easting, Northing in yards, one point per line</label>
+    <textarea id="in" spellcheck="false">500000, 300000</textarea>
+    <div><button id="copy" type="button">Copy results as CSV</button> <span id="msg" role="status"></span></div>
+    <div class="wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Easting</th>
+            <th>Northing</th>
+            <th>Latitude</th>
+            <th>Longitude</th>
+          </tr>
+        </thead>
+        <tbody id="out"></tbody>
+      </table>
+    </div>
+    <p>500000, 300000 is the grid origin. The datum shift is a 3-parameter one, so expect accuracy of a few metres at
+      best.</p>
+    <code id="def" title="Malay Grid coordinate system"></code>
+    <footer>
+      Made by <a href="https://github.com/adlan2001" title="Visit profile">adlan2001</a>. Visit <a href="https://github.com/adlan2001/malay-grid-converter" title="Visit repo">repo</a> to learn more.
+    </footer>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.15.0/proj4.js"></script>
+  <script src="script.js"></script>
+
+</body>
+
+</html>
